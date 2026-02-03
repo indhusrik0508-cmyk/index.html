@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indhusri — Portfolio</title>
+
+<style>
+/* ===== GLOBAL ===== */
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:"Segoe UI",Arial,sans-serif;
+  background: linear-gradient(135deg,#e0f2fe,#ede9fe);
+  color:#1f2933;
+  scroll-behavior:smooth;
+  transition: background 0.3s,color 0.3s;
+}
+a { text-decoration:none; color:inherit; }
+.container { max-width:900px; margin:auto; padding:30px; }
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(to right,#6366f1,#3b82f6);
+  color:white;
+  padding:50px 30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  position: relative;
+  overflow:hidden;
+}
+header h1 { font-size:3rem; margin-bottom:8px; animation: fadeDown 1s ease forwards; opacity:0; }
+header p { font-size:1.2rem; opacity:0.95; animation: fadeDown 1s 0.3s ease forwards; }
+header span { display:block; margin-top:8px; font-weight:bold; color:#dbeafe; animation: fadeDown 1s 0.6s ease forwards; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeDown {
+  0% { opacity:0; transform:translateY(-20px);}
+  100% { opacity:1; transform:translateY(0);}
+}
+@keyframes fadeUp {
+  0% { opacity:0; transform:translateY(20px);}
+  100% { opacity:1; transform:translateY(0);}
+}
+section { 
+  background:white; margin-top:30px; padding:30px; border-radius:20px; 
+  box-shadow:0 8px 20px rgba(0,0,0,0.08); 
+  opacity:0; transform:translateY(20px); transition:all 0.6s ease;
+}
+section.visible { opacity:1; transform:translateY(0);}
+section h2 { color:#2563eb; border-left:6px solid #6366f1; padding-left:12px; margin-bottom:15px; }
+
+/* ===== PROJECT BOX ===== */
+.project {
+  background:#eef2ff; padding:15px 20px; border-radius:14px; margin-top:12px; 
+  border-left:5px solid #4f46e5; transition:0.3s;
+}
+.project:hover { background:#dbeafe; transform: scale(1.02); }
+
+/* ===== SKILLS ===== */
+.skills { display:flex; flex-wrap:wrap; gap:12px; }
+.skill {
+  background: linear-gradient(to right,#22c55e,#4ade80); color:white; padding:8px 16px; 
+  border-radius:999px; font-weight:600; font-size:0.9rem; transition:0.3s;
+}
+.skill:hover { transform: scale(1.1); }
+
+/* ===== NAV BUTTONS ===== */
+.nav-buttons { margin-top:20px; }
+.nav-buttons button {
+  background:#3b82f6; color:white; border:none; padding:10px 18px; margin:5px;
+  border-radius:12px; font-weight:bold; cursor:pointer; transition:0.3s;
+}
+.nav-buttons button:hover { background:#2563eb; transform:scale(1.05); }
+
+/* ===== DOWNLOAD BUTTON ===== */
+.btn-download {
+  display:inline-block; background:#16a34a; color:white; padding:12px 22px; 
+  border-radius:12px; font-weight:bold; margin-top:15px; transition:0.3s;
+}
+.btn-download:hover { background:#15803d; transform:scale(1.05); }
+
+/* ===== FOOTER ===== */
+footer { text-align:center; margin:40px 0 10px; font-weight:bold; }
+footer a { color:#16a34a; }
+
+/* ===== DARK MODE ===== */
+body.dark { background:#111827; color:#f3f4f6; }
+body.dark section { background:#1f2937; box-shadow:0 8px 20px rgba(0,0,0,0.5); }
+body.dark header { background: linear-gradient(to right,#4f46e5,#6366f1); }
+body.dark .project { background:#374151; border-left-color:#818cf8; }
+body.dark .skill { background: linear-gradient(to right,#10b981,#22c55e); }
+
+/* ===== DARK MODE BUTTON ===== */
+.dark-toggle {
+  position:absolute; top:20px; right:20px; background:#f3f4f6; color:#1f2933;
+  border:none; padding:8px 14px; border-radius:12px; font-weight:bold; cursor:pointer; transition:0.3s;
+}
+.dark-toggle:hover { background:#e5e7eb; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  header h1{ font-size:2.2rem; }
+  .nav-buttons button{ padding:8px 12px; font-size:0.9rem; }
+  .skill{ font-size:0.8rem; padding:6px 12px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <h1>Indhusri</h1>
+    <p>Bachelor of Computer Application | Aspiring Developer</p>
+    <span>indhusrik0508@gmail.com</span>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-toggle" onclick="toggleDark()">Dark Mode</Button>
+<div class="nav-buttons">
+      <button onclick="scrollToSection('about')">About</button>
+      <button onclick="scrollToSection('education')">Education</button>
+      <button onclick="scrollToSection('skills')">Skills</button>
+      <button onclick="scrollToSection('certificate')">Certificate</button>
+      <button onclick="scrollToSection('contact details')">Contact details</button>
+      <button onclick="scrollToSection('company details')">Company details</button>
+
+
+
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I am a Bachelor of Computer Applications (BCA) student with a strong interest in
+Artificial Intelligence and Machine Learning. I am currently training in AI/ML
+and building a solid foundation in software development. I enjoy creating
+responsive web applications, solving real-world problems through technology,
+and continuously upgrading my technical skills. I am looking for opportunities
+to contribute to innovative projects and grow as a software professional.
+    </p>
+  </section>
+  
+  
+</section>
+    <!-- EDUCATION DETAILS -->
+<section>
+  <h2>Education</h2>
+
+  <!-- College -->
+  <p><b>Undergraduate Degree:</b></p>
+  <ul>
+    <li>Course: Bachelor of Computer Application</li>
+    <li>College Name: Indus Valley Degree College</li>
+    <li>University: Bengaluru North  University</li>
+    <li>Year: 2023 – 2026</li>
+    <li>CGPA / Percentage: 8.3 CGPA</li>
+  </ul>
+
+  <!-- PUC -->
+  <p><b>PUC (Pre-University Course):</b></p>
+  <ul>
+    <li>College: St Mary's girls higher secondary school</li>
+    <li>Stream: Science</li>
+    <li>Year of Completion: 2023</li>
+    <li>Percentage: 65%</li>
+  </ul>
+
+  <!-- 10th -->
+  <p><b>10th Standard:</b></p>
+  <ul>
+    <li>School Name:  St Mary's girls higher secondary school</li>
+    <li>Board: State Board </li>
+    <li>Year of Completion: 2021</li>
+    <li>Percentage: 88%</li>
+  </ul>
+</section>
+
+  
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">C</div>
+      <div class="skill">SQL</div>
+      <div class="skill">Python</div>
+      <div class="skill">GitHub</div>
+      
+    </div>
+  </section>
+
+<!-- CERTIFICATES -->
+<section>
+  <h2>Certificates</h2>
+
+  <ul>
+    <li>
+      <b>Life and Employability skills & Training</b> — Relaiance foundation(2025)
+    </li>
+
+    <li>
+      <b>Career Guidance Session</b> — Grad Guru (2025)
+    </li>
+
+    
+  </ul>
+</section>
+  
+</section>
+
+   <!-- CONTACT DETAILS -->
+<section>
+  <h2>Contact Details</h2>
+
+  <p><b>Name:</b> Indhusri</p>
+
+  <p><b>Email:</b>
+    <a href="mailto:indhusrik0508@gmail.com">indhusrik0508@gmail.com</a>
+  </p>
+
+  <p><b>Phone:</b> +91 9786633177</p>
+
+  <p><b>Location:</b> Bengaluru</p>
+
+  <p><b>LinkedIn:</b>
+    <a href="https://linkedin.com/in/indhusri-k-5373333a7" target="_blank">
+      linkedin.com/in/indhusri-k-5373333a7
+    </a>
+  </p>
+   GitHub: <a href="https://github.com/indhusrik0508-cmyk">github.com/indhusrik0508-cmyk</a>
+
+
+
+  <!-- FOOTER -->
+  <footer>
+   <!-- COMPANY DETAILS -->
+   <section>
+   <h2>Company Details</h2>
+   <p><b>Company Name:</b>IMDTA Infotech Private Limited</p>
+   <p><b>Role:</b>Software Developer Intern</p>
+   <p><b>Location:</b>Vishakapatanum</p>
+   <p><b>Company Website:</b><a href="https://www.imtdainfotech.com"target="_blank">www.imtdainfotech.com</a></p>
+
+  </footer>
+
+</div>
+
+<script>
+// ===== SMOOTH SCROLL NAV =====
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// ===== DARK MODE TOGGLE =====
+function toggleDark(){
+  document.body.classList.toggle('dark');
+}
+
+// ===== SECTION ANIMATION ON SCROLL =====
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+  const scrollY = window.pageYOffset;
+  sections.forEach(sec => {
+    if(scrollY + window.innerHeight > sec.offsetTop + 100){
+      sec.classList.add('visible');
+    }
+  });
+});
+
+// Animate header initially
+window.addEventListener('load', () => {
+  const headerEls = header.querySelectorAll('h1,p,span');
+  headerEls.forEach(el => el.style.opacity=1);
+});
+</script>
+
+</body>
+</html>
